@@ -1,0 +1,21 @@
+name = "pasargad-relay"
+main = "worker/index.js"
+compatibility_date = "2025-06-01"
+workers_dev = true
+
+[vars]
+VAPID_SUBJECT = "mailto:aydin34378@gmail.com"
+# VAPID_PUBLIC (plain) and VAPID_PRIVATE (secret) are set with `wrangler secret put` / dashboard; never commit them.
+
+# Filled automatically by `node setup.mjs` (or paste the ids from `wrangler d1 create` / `wrangler kv namespace create PUSH`)
+[[d1_databases]]
+binding = "DB"
+database_name = "pasargad_relay"
+database_id = "83042d79-a248-45d5-964a-7a072b89675e"
+
+[[kv_namespaces]]
+binding = "PUSH"
+id = "c4a6cde31b7344cba40eefa008240300"
+
+[triggers]
+crons = ["17 3 * * *"]
